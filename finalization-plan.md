@@ -8,7 +8,7 @@
 
 ---
 
-## Part 1: Post-Merge Regression Triage
+## [[DONE]] Part 1: Post-Merge Regression Triage
 
 #### I (Chris) will handle post-merge regression.  Should be quick.
 
@@ -18,14 +18,14 @@
 
 ### Phase 0: Stabilize
 
-- [ ] Complete Part 1 and get CI green **(CHRIS)**
+- [x] Complete Part 1 and get CI green **(CHRIS)**
 
 ### Phase 1: Data and content
 
-- [ ] `Challenge` model: title, artist, 3 audio clips, accepted titles (alternate spellings)
+- [x] `Challenge` model: title, artist, 3 audio clips, accepted titles (alternate spellings)
 - [ ] `DailyChallenge` model: unique `date` → `Challenge`
-- [ ] Seed **at least 30–60 songs** with three clips each (content is the real bottleneck; start early and split across the team)
-- [ ] Audio storage and serving: configure `MEDIA_ROOT`/`MEDIA_URL`; keep large audio out of git **Could done already**
+- [x] Seed **at least 30–60 songs** with three clips each (content is the real bottleneck; start early and split across the team)
+- [x] Audio storage and serving: configure `MEDIA_ROOT`/`MEDIA_URL`; keep large audio out of git **done already, shared and distributed via Discord, will all be added to deployment on Monday**
 
 ### Phase 2: Daily challenge selection
 
