@@ -1,4 +1,7 @@
 from .DataAccess import DataAccess as DA
+import re
+import unicodedata
+
 '''
 Purpose: This class should handle verification of guesses and should
 Created: 11/9 cthompson
@@ -6,13 +9,19 @@ Created: 11/9 cthompson
 class GuessChecker:
 
     @staticmethod
-    def checkGuess(guess):
-        if not guess or not guess.strip():
+    def normalize(text):
+        # strip accents, lowercase, drop punctuation, collapse whitespace
+        text = unicodedata.normalize("NFKD", text)
+        text = "".join(c for c in text if not unicodedata.combining(c))
+        text = re.sub(r"[^\w\s]", "", text.lower())
+        return " ".join(text.split())
+
+    @staticmethod
+    def checkGuess(guess, challenge):
+        if not guess or not guess.strip() or challenge is None:
             return False
 
-        challenge = DA.getChallengeBySong(guess)
-
-        return challenge is not None
+        return (GuessChecker.normalize(guess) == GuessChecker.normalize(challenge.song))
 
 
 
