@@ -16,44 +16,35 @@
 
 ## Part 2: Todo List to Finish the App
 
-### Phase 0: Stabilize
+### [DONE] Phase 0: Stabilize
 
 - [x] Complete Part 1 and get CI green **(CHRIS)**
 
-### Phase 1: Data and content
+### [DONE] Phase 1: Data and content
 
 - [x] `Challenge` model: title, artist, 3 audio clips, accepted titles (alternate spellings)
-- [ ] `DailyChallenge` model: unique `date` → `Challenge`
+- [x] `DailyChallenge` model: unique `date` → `Challenge`
 - [x] Seed **at least 30–60 songs** with three clips each (content is the real bottleneck; start early and split across the team)
 - [x] Audio storage and serving: configure `MEDIA_ROOT`/`MEDIA_URL`; keep large audio out of git **done already, shared and distributed via Discord, will all be added to deployment on Monday**
 
-### Phase 2: Daily challenge selection
+### [DONE] Phase 2: Daily challenge selection
 
-- [ ] Select-today's-song logic that avoids repeats until the pool is exhausted
-- [ ] **Lazy generation:** on the first request of the day, `get_or_create` today's `DailyChallenge` (simpler and more robust than a scheduler)
-- [ ] Optional backup: management command `generate_daily` triggered by cron
-- [ ] Handle the empty-pool case without crashing
-- [ ] Handle the race where two simultaneous first requests create duplicates (unique date constraint plus catching `IntegrityError`)
+- [x] Select-today's-song logic that avoids repeats until the pool is exhausted
+- [x] **Lazy generation:** on the first request of the day, `get_or_create` today's `DailyChallenge` (simpler and more robust than a scheduler)
+- [x] Handle the empty-pool case without crashing
+- [x] Handle the race where two simultaneous first requests create duplicates (unique date constraint plus catching `IntegrityError`)
 
 ### Phase 3: Game logic
 
 - [ ] Player identity: anonymous cookie holding a UUID, mapped to a `PlayerSession`
 - [ ] `PlayerDailyGame` (one per player per day): guess count, revealed clips, status
 - [ ] `Guess` records: submitted text, normalized text, correct or not, attempt number
-- [ ] Guess validation: normalize (case, punctuation, whitespace, "the", accents) and compare against accepted titles; exact-after-normalization is fine for v1
 - [ ] State machine: wrong guess with attempts left reveals the next clip; correct or third wrong ends the game
 - [ ] **Server-side enforcement:** reject guesses after the game is over; never allow a fourth guess
 - [ ] **Don't leak answers:** the API must not send the title or URLs of unrevealed clips to the browser
 - [ ] Streak and stats updates on game completion (current streak, longest streak, played, wins, losses); define behavior when a player misses a day
 
-### Phase 4: API endpoints
-
-- [ ] Get today's game state (resumes a game in progress after refresh)
-- [ ] Submit guess
-- [ ] Get results for the completed game
-- [ ] Consistent JSON error handling and CSRF handling for the JS client
-
-### Phase 5: Front end
+### Phase 4: Front end
 
 - [ ] Main game page: audio player, guess input, attempt indicators (3 boxes), play-clip controls
 - [ ] Reveal the next clip after a wrong guess
