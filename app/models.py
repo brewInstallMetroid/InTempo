@@ -29,3 +29,12 @@ class DailyChallenge(models.Model):
 
     def __str__(self):
         return f"{self.date}: {self.challenge.song}"
+
+class inTempo_User(models.Model):
+	"""User information"""
+	uuid = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+	last_day_played = models.DateField()
+	streak_length = models.IntegerField()
+	
+	def __str__(self):
+		return f"{self.uuid} {self.last_day_played} {self.streak_length}"
