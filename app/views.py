@@ -15,7 +15,7 @@ oDataAccess   = DA(timezone.localdate())
 def index(request):
 
     is_correct = None
-    challenge = oDataAccess.getChallengeForDate()
+    challenge = oDataAccess.getOrCreateDailyChallenge()
 
     if request.method == "POST":
         guess = request.POST.get("guess", "")

@@ -1,7 +1,7 @@
 from django.db import models
 
 class Challenge(models.Model):
-    """Represents a single day's challege"""
+    """Table of challeges"""
     song = models.CharField(max_length=255)
     artist = models.CharField(max_length=255)
     youtube_link = models.URLField(max_length=500)
@@ -17,4 +17,15 @@ class Challenge(models.Model):
         ordering = ["song"]
 
 class DailyChallenge(models.Model):
-    pass
+    """Relates a challenge to a given day."""
+    date = models.DateField(unique=True)
+    challenge = models.ForeignKey(
+        Challenge, on_delete=models.PROTECT, related_name="daily_entries"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-date"]
+
+    def __str__(self):
+        return f"{self.date}: {self.challenge.song}"
