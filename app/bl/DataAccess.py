@@ -6,12 +6,21 @@ from app.models import Challenge
 
 class DataAccess:
 
+    def __init__(self, date):
+        self.date = date
+
     # CHALLENGE INFO
     @staticmethod
     def getChallengeBySong(song):
         return Challenge.objects.filter(
                 song__iexact=song.strip()
             ).first()
+
+    def getChallengeForDate(self):
+        challenges = self.getChallengesList()
+        if not challenges:
+            return None
+        return challenges[self.date.toordinal() % len(challenges)]
 
     @staticmethod
     def getChallengeByID(challenge_id):
@@ -40,4 +49,12 @@ class DataAccess:
             challenge.clip_2,
             challenge.clip_3
         ]
+    
+    @staticmethod
+    def getChallengesNonList():
+        return Challenge.objects.all()
+    
+    @staticmethod
+    def getChallengesList():
+        return list(Challenge.objects.order_by("id"))
 

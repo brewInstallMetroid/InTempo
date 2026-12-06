@@ -16,3 +16,5 @@ class Challenge(models.Model):
     class Meta:
         ordering = ["song"]
 
+class DailyChallenge(models.Model):
+    pass

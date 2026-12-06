@@ -3,11 +3,18 @@ import re
 import unicodedata
 
 '''
-Purpose: This class should handle verification of guesses and should
+Purpose: This class should handle verification of guesses
 Created: 11/9 cthompson
 '''
 class GuessChecker:
 
+    def __init__(self, date):
+        self.date = date
+
+    # NON STATIC METHODS
+
+
+    # STATIC METHODS
     @staticmethod
     def normalize(text):
         # strip accents, lowercase, drop punctuation, collapse whitespace
