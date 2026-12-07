@@ -19,20 +19,25 @@
 							<source src="{{ challenge.clip_1.url }}" type="audio/mp3">
 						</audio>
 					</div>
+					{% if round_num > 1 %}
 					<div class="clip-item">
 						<span class="clip-label">Clip 2</span>
 						<audio controls>
 							<source src="{{ challenge.clip_2.url }}" type="audio/mp3">
 						</audio>
 					</div>
+					{% endif %}
+					{% if round_num > 2 %}
 					<div class="clip-item">
 						<span class="clip-label">Clip 3</span>
 						<audio controls>
 							<source src="{{ challenge.clip_3.url }}" type="audio/mp3">
 						</audio>
 					</div>
+					{% endif %}
 				</div>
-
+				
+				{% if round_num < 3 %}
 				<!--Guess input-->
 				<form method="POST" class="guess-section">
 					{% csrf_token %}
@@ -58,6 +63,11 @@
 
 					<button class="submit-btn" type="submit">Submit Guess</button>
 				</form>
+				{% endif %}
+				
+				{% if round_num > 2 %}
+				<p>Game over</p>
+				{% endif %}
 				
 				<!---
 				<div class="attempts-row">
