@@ -13,20 +13,27 @@ oDataAccess   = DA(timezone.localdate())
 
 # Create your views here.
 def index(request):
+	is_correct = None
+	challenge = oDataAccess.getOrCreateDailyChallenge()
+	round_num = request.session.get("visit_count", 0)
+	
+	print(f"After: {round_num}")
+	if request.method == "POST":
+		guess = request.POST.get("guess", "")
+		is_correct = GC.checkGuess(guess, challenge)
+		
+		if is_correct == False:
+			round_num += 1
 
-    is_correct = None
-    challenge = oDataAccess.getOrCreateDailyChallenge()
+	request.session["visit_count"] = round_num
+	
+	context = {
+		"challenge": challenge,
+		"is_correct": is_correct,
+		"round_num": round_num
+	}
 
-    if request.method == "POST":
-        guess = request.POST.get("guess", "")
-        is_correct = GC.checkGuess(guess, challenge)
-
-    context = {
-        "challenge": challenge,
-        "is_correct": is_correct
-    }
-
-    return render(request, "index.html", context)
+	return render(request, "index.html", context)
 
 # db logic moved to DataAccess
 def challenge_list(request):
