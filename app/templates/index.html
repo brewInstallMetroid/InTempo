@@ -9,8 +9,8 @@
 				<div class="challenge-meta">
 					<span class="challenge-eyebrow">DAILY CHALLENGE #{{ challenge_number|stringformat:"03d" }}</span>
 					{% if game_over %}
-					<h1>{% if solved %}You got it!{% else %}Game over.{% endif %}</h1>
-					<h2>The song was {{ challenge.song }} by {{ challenge.artist }}.</h2>
+					<h1 class="challenge-title">{% if solved %}You got it!{% else %}Game over.{% endif %}</h1>
+					<h3>The song was {{ challenge.song }} by {{ challenge.artist }}.</h3>
 					{% else %}
 					<h1 class="challenge-title">Guess the Song</h1>
 					<p class="challenge-desc">Listen to the clip and name the track</p>
@@ -84,25 +84,28 @@
 				
 				{% if game_over %}
 				<h3 class="share-message">Share how you did in today's InTempo challenge!</h3>
-				<button class="share-button">Share</button>
-				{% endif %}
-
-				<p>Current streak: {{ streak }}</p>
 				
-				<!---
-				<div class="attempts-row">
-					<span class="attempts-label">Attempts remaining</span>
-					<div class="attempt-boxes">
-						<span class="attempt-box">1</span>
-						<span class="attempt-box">2</span>
-						<span class="attempt-box">3</span>
-					</div>
-				</div>-->
-		<!--- some of the changes to this file are temporary to get the demo to be functional.
-			<div class="empty-state">
-				<h2>No challenges</h2>
-			</div>
-			--->
+				<div class="share-pop-up">
+					{% if solved and round_num == 1 %}
+					<p>InTempo #{{ challenge_id }}<br>✅ 🟩 🟩 🟩 🎶 🥇</p>
+					
+					{% elif solved and round_num == 2 %}
+					<p>InTempo #{{ challenge.id }}<br>✅ ⬛ 🟩 🟩 🎶 🥈</p>
+					
+					{% elif solved and round_num == 3 %}
+					<p>InTempo #{{ challenge.id }}<br>✅ ⬛ ⬛ 🟩 🎶 🥉</p>
+					
+					{% else %}
+					<p>InTempo #{{ challenge.id }}<br>❌ ⬛ ⬛ ⬛ 🎶</p>
+					{% endif %}
+				</div>
+				
+				<p class="streak-text">Current streak: {{ streak }}</p>
+				{% endif %}
+				
+				
 	</div>
 </div>
+
 {% endblock %}
+
