@@ -2,7 +2,7 @@
 GameManager, exactly what it sounds like.
 Represents one player's game for one day including streak rules.
 """
-from datetime import timedelta
+from datetime import timedelta, date
 
 from .DataAccess import DataAccess as DA
 from .GuessChecker import GuessChecker as GC
@@ -10,6 +10,7 @@ from .GuessChecker import GuessChecker as GC
 
 class GameManager:
     MAX_GUESSES = 3 # const so we can change this if we ever want to
+    LAUNCH_DATE = date(2026, 12, 7) # hard coded for now, can change later if wanted
 
     def __init__(self, player_id, date):
         self.date = date
@@ -22,6 +23,10 @@ class GameManager:
             self.player.game_date = self.date
             self.player.guesses_used = 0
             self.player.solved = False
+
+    @property
+    def challengeNumber(self): #primarily used for CHALLENGE #<<< display
+        return (self.date - self.LAUNCH_DATE).days + 1
 
     @property
     def isOver(self):
@@ -60,6 +65,7 @@ class GameManager:
             "challenge": self.challenge,
             "round_num": used if self.isOver else used + 1,
             "guesses_used": used,
+            "challenge_number": self.challengeNumber,
             "solved": self.player.solved,
             "game_over": self.isOver,
             "streak": self.currentStreak,

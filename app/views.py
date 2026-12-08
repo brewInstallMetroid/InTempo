@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from django.template import loader
 from django.utils import timezone
+from django.conf import settings
 
 # we probably shouldn't include models here so that our data access can be separate from the front end.
 # from .bl.GuessChecker import GuessChecker as GC
@@ -16,7 +17,11 @@ oDataAccess   = DA(timezone.localdate())
 # Create your views here.
 def index(request):
     player_id = request.get_signed_cookie(COOKIE, default=None)
-    game = GM(player_id, timezone.localdate())
+    # this is mostly for testing.  At start time if you use the following:
+    #   ~> FAKE_DATE=2026-12-10 python manage.py runserver
+    # you can test the application with dates other than the current date.
+    today = settings.FAKE_DATE or timezone.localdate()
+    game = GM(player_id, today)
 
     if request.method == "POST":
         response = redirect("index")
