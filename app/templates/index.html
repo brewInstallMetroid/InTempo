@@ -4,13 +4,34 @@
 
 <div class="content-body">
 	<div class="game-stage">
+				
 				<!--Daily Header-->
 				<div class="challenge-meta">
 					<span class="challenge-eyebrow">DAILY CHALLENGE #001</span>
+					{% if game_over %}
+					<h1>{% if solved %}You got it!{% else %}Game over.{% endif %}</h1>
+					<h2>The song was {{ challenge.song }} by {{ challenge.artist }}.</h2>
+					{% else %}
 					<h1 class="challenge-title">Guess the Song</h1>
 					<p class="challenge-desc">Listen to the clip and name the track</p>
+					{% endif %}	
 				</div>
 
+				{% if game_over %}
+				<section class="panel" aria-labelledby="selected-song-heading">
+					<iframe
+						title="{{ challenge.song }} video"
+						src="{{ challenge.youtube_link }}"
+						width="640"
+						height="360"
+						style="width: 100%; max-width: 640px; height: auto; min-height: 200px; aspect-ratio: 16 / 9; border: 0;"
+						referrerpolicy="strict-origin-when-cross-origin"
+						allow="encrypted-media"
+						allowfullscreen>
+					</iframe>
+				</section>
+				{% endif %}
+		
 				<!--Audio clips-->
 				<div class="audio-clips-container">
 					<div class="clip-item">
@@ -62,10 +83,8 @@
 				{% endif %}
 				
 				{% if game_over %}
-				<p>
-					{% if solved %}Correct!{% else %}Game over.{% endif %}
-					The song was {{ challenge.song }} by {{ challenge.artist }}.
-				</p>
+				<h3 class="share-message">Share how you did in today's InTempo challenge!</h3>
+				<button class="share-button">Share</button>
 				{% endif %}
 
 				<p>Current streak: {{ streak }}</p>
