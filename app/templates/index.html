@@ -86,13 +86,13 @@
 				<h3 class="share-message">Share how you did in today's InTempo challenge!</h3>
 				
 				<div class="share-pop-up">
-					{% if solved and round_num == 2 %}
+					{% if solved and round_num == 1 %}
 					<p>InTempo #{{ challenge_id }}<br>✅ 🟩 🟩 🟩 🎶 🥇</p>
 					
-					{% elif solved and round_num == 3 %}
+					{% elif solved and round_num == 2 %}
 					<p>InTempo #{{ challenge.id }}<br>✅ ⬛ 🟩 🟩 🎶 🥈</p>
 					
-					{% elif solved and round_num == 4 %}
+					{% elif solved and round_num == 3 %}
 					<p>InTempo #{{ challenge.id }}<br>✅ ⬛ ⬛ 🟩 🎶 🥉</p>
 					
 					{% else %}
