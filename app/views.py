@@ -20,7 +20,7 @@ def index(request):
     # this is mostly for testing.  At start time if you use the following:
     #   ~> FAKE_DATE=2026-12-10 python manage.py runserver
     # you can test the application with dates other than the current date.
-    today = settings.FAKE_DATE or timezone.localdate()
+    today = timezone.localdate()
     game = GM(player_id, today)
 
     if request.method == "POST":

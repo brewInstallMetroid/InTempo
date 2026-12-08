@@ -87,16 +87,16 @@
 				
 				<div class="share-pop-up">
 					{% if solved and round_num == 1 %}
-					<p>InTempo #{{ challenge_id }}<br>✅ 🟩 🟩 🟩 🎶 🥇</p>
+					<p>InTempo #{{ challenge_number }}<br>✅ 🟩 🟩 🟩 🎶 🥇</p>
 					
 					{% elif solved and round_num == 2 %}
-					<p>InTempo #{{ challenge.id }}<br>✅ ⬛ 🟩 🟩 🎶 🥈</p>
+					<p>InTempo #{{ challenge_number }}<br>✅ ⬛ 🟩 🟩 🎶 🥈</p>
 					
 					{% elif solved and round_num == 3 %}
-					<p>InTempo #{{ challenge.id }}<br>✅ ⬛ ⬛ 🟩 🎶 🥉</p>
+					<p>InTempo #{{ challenge_number }}<br>✅ ⬛ ⬛ 🟩 🎶 🥉</p>
 					
 					{% else %}
-					<p>InTempo #{{ challenge.id }}<br>❌ ⬛ ⬛ ⬛ 🎶</p>
+					<p>InTempo #{{ challenge_number }}<br>❌ ⬛ ⬛ ⬛ 🎶</p>
 					{% endif %}
 				</div>
 				
