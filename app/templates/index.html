@@ -7,7 +7,7 @@
 				
 				<!--Daily Header-->
 				<div class="challenge-meta">
-					<span class="challenge-eyebrow">DAILY CHALLENGE #001</span>
+					<span class="challenge-eyebrow">DAILY CHALLENGE #{{ challenge_number|stringformat:"03d" }}</span>
 					{% if game_over %}
 					<h1>{% if solved %}You got it!{% else %}Game over.{% endif %}</h1>
 					<h2>The song was {{ challenge.song }} by {{ challenge.artist }}.</h2>

@@ -11,9 +11,13 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
+from datetime import date
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# FOR TESTING! comment out if not testing
+# FAKE_DATE = date(2026,12,30)
 
 
 # Quick-start development settings - unsuitable for production
