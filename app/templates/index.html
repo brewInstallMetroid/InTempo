@@ -40,7 +40,7 @@
 							<source src="{{ challenge.clip_1.url }}" type="audio/mp3">
 						</audio>
 					</div>
-					{% if round_num > 1 %}
+					{% if round_num > 1 or game_over %}
 					<div class="clip-item">
 						<span class="clip-label">Clip 2</span>
 						<audio controls>
@@ -48,7 +48,7 @@
 						</audio>
 					</div>
 					{% endif %}
-					{% if round_num > 2 %}
+					{% if round_num > 2 or game_over %}
 					<div class="clip-item">
 						<span class="clip-label">Clip 3</span>
 						<audio controls>
