@@ -37,18 +37,14 @@
 					{% endif %}
 				</div>
 				
-				{% if round_num < 3 %}
+				{% if not game_over %}
 				<!--Guess input-->
 				<form method="POST" class="guess-section">
 					{% csrf_token %}
-					{% if is_correct == True %}
+					{% if guesses_used %}
 					<div class="guess-label">
-						Correct! You guessed the song!
+						Incorrect! Try again.
 					</div>
-					{% elif is_correct == False %}
-						<div class="guess-label">
-							Incorrect! Try again.
-						</div>
 					{% endif %}
 					<label for="guess" class="guess-label">Your guess</label>
 					<div class="input-container">
@@ -65,9 +61,14 @@
 				</form>
 				{% endif %}
 				
-				{% if round_num > 2 %}
-				<p>Game over</p>
+				{% if game_over %}
+				<p>
+					{% if solved %}Correct!{% else %}Game over.{% endif %}
+					The song was {{ challenge.song }} by {{ challenge.artist }}.
+				</p>
 				{% endif %}
+
+				<p>Current streak: {{ streak }}</p>
 				
 				<!---
 				<div class="attempts-row">
@@ -86,5 +87,3 @@
 	</div>
 </div>
 {% endblock %}
-	
-

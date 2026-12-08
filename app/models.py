@@ -1,4 +1,6 @@
 from django.db import models
+from uuid import uuid4
+from datetime import timedelta
 
 class Challenge(models.Model):
     """Table of challeges"""
@@ -31,10 +33,48 @@ class DailyChallenge(models.Model):
         return f"{self.date}: {self.challenge.song}"
 
 class inTempo_User(models.Model):
-	"""User information"""
-	uuid = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-	last_day_played = models.DateField()
-	streak_length = models.IntegerField()
-	
-	def __str__(self):
-		return f"{self.uuid} {self.last_day_played} {self.streak_length}"
+    """Anonymous player, identified by a cookie."""
+    MAX_GUESSES = 3
+
+    uuid = models.UUIDField(primary_key=True, default=uuid4, editable=False)
+    last_day_played = models.DateField(null=True, blank=True)  # last finished game
+    streak_length = models.PositiveIntegerField(default=0)
+
+    # progress on the current day's game
+    game_date = models.DateField(null=True, blank=True)
+    guesses_used = models.PositiveSmallIntegerField(default=0)
+    solved = models.BooleanField(default=False)
+
+    @property
+    def game_over(self):
+        return self.solved or self.guesses_used >= self.MAX_GUESSES
+
+    def start_day(self, today):
+        if self.game_date != today:
+            self.game_date = today
+            self.guesses_used = 0
+            self.solved = False
+
+    def record_guess(self, correct, today):
+        self.start_day(today)
+        if self.game_over:
+            return
+        self.guesses_used += 1
+        self.solved = correct
+        if self.game_over:
+            if not correct:
+                self.streak_length = 0
+            elif self.last_day_played == today - timedelta(days=1):
+                self.streak_length += 1
+            else:
+                self.streak_length = 1
+            self.last_day_played = today
+        self.save()
+
+    def current_streak(self, today):
+        if self.last_day_played and (today - self.last_day_played).days <= 1:
+            return self.streak_length
+        return 0
+
+    def __str__(self):
+        return f"{self.uuid} {self.last_day_played} {self.streak_length}"

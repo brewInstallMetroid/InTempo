@@ -2,7 +2,7 @@
 Purpose: this class should be used to pass data to business logic
 Created: cthompson, 11/9/2026
 '''
-from app.models import Challenge, DailyChallenge
+from app.models import Challenge, DailyChallenge, inTempo_User
 
 class DataAccess:
 
@@ -16,6 +16,18 @@ class DataAccess:
         if not challenges:
             return None
         return challenges[self.date.toordinal() % len(challenges)]
+
+    # PLAYER METHODS
+    @staticmethod
+    def getOrBuildPlayer(player_id):
+        player = None
+        if player_id:
+            player = inTempo_User.objects.filter(uuid=player_id).first()
+        return player or inTempo_User()  # unsaved until first guess
+
+    @staticmethod
+    def savePlayer(player):
+        player.save()
 
     #STATIC METHODS:
 
@@ -98,5 +110,3 @@ class DataAccess:
             defaults={"challenge": pick}
         )
         return entry.challenge
-        
-
