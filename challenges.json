@@ -1,0 +1,170 @@
+[
+{
+  "model": "app.challenge",
+  "pk": 1,
+  "fields": {
+    "song": "Party in the USA",
+    "artist": "Miley Cyrus",
+    "youtube_link": "https://www.youtube.com/watch?v=M11SvDtPBhA",
+    "clip_1": "clips/1_1_x0VlMpI.mp3",
+    "clip_2": "clips/1_2_D56yi9e.mp3",
+    "clip_3": "clips/1_3_caUJ1FP.mp3"
+  }
+},
+{
+  "model": "app.challenge",
+  "pk": 2,
+  "fields": {
+    "song": "Champagne Supernova",
+    "artist": "Oasis",
+    "youtube_link": "https://www.youtube.com/watch?v=tI-5uv4wryI",
+    "clip_1": "clips/2_1.mp3",
+    "clip_2": "clips/2_2.mp3",
+    "clip_3": "clips/2_3.mp3"
+  }
+},
+{
+  "model": "app.challenge",
+  "pk": 3,
+  "fields": {
+    "song": "Smooth Criminal",
+    "artist": "Michael Jackson",
+    "youtube_link": "https://www.youtube.com/watch?v=wkJTd_wKl0k",
+    "clip_1": "clips/3_1.mp3",
+    "clip_2": "clips/3_2.mp3",
+    "clip_3": "clips/3_3.mp3"
+  }
+},
+{
+  "model": "app.challenge",
+  "pk": 4,
+  "fields": {
+    "song": "Black Mold",
+    "artist": "Prince Daddy & the Hyena",
+    "youtube_link": "https://www.youtube.com/watch?v=ihw4eDxC-3Y",
+    "clip_1": "clips/4_1.mp3",
+    "clip_2": "clips/4_2.mp3",
+    "clip_3": "clips/4_3.mp3"
+  }
+},
+{
+  "model": "app.challenge",
+  "pk": 5,
+  "fields": {
+    "song": "Stuck in the Middle with You",
+    "artist": "Stealers Wheel",
+    "youtube_link": "https://www.youtube.com/watch?v=-m_NNVvyVYo",
+    "clip_1": "clips/5_1.mp3",
+    "clip_2": "clips/5_2.mp3",
+    "clip_3": "clips/5_3.mp3"
+  }
+},
+{
+  "model": "app.challenge",
+  "pk": 6,
+  "fields": {
+    "song": "Night Shift",
+    "artist": "Lucy Dacus",
+    "youtube_link": "https://www.youtube.com/watch?v=0WDZdT04ls4",
+    "clip_1": "clips/6_1.mp3",
+    "clip_2": "clips/6_2.mp3",
+    "clip_3": "clips/6_3.mp3"
+  }
+},
+{
+  "model": "app.challenge",
+  "pk": 7,
+  "fields": {
+    "song": "Don't Come Close",
+    "artist": "Yeasayer",
+    "youtube_link": "https://www.youtube.com/watch?v=d4KOfBx_XPM",
+    "clip_1": "clips/7_1.mp3",
+    "clip_2": "clips/7_2.mp3",
+    "clip_3": "clips/7_3.mp3"
+  }
+},
+{
+  "model": "app.challenge",
+  "pk": 8,
+  "fields": {
+    "song": "Nights",
+    "artist": "Frank Ocean",
+    "youtube_link": "https://www.youtube.com/watch?v=r4l9bFqgMaQ",
+    "clip_1": "clips/8_1.mp3",
+    "clip_2": "clips/8_2.mp3",
+    "clip_3": "clips/8_3.mp3"
+  }
+},
+{
+  "model": "app.challenge",
+  "pk": 9,
+  "fields": {
+    "song": "One Way or Another",
+    "artist": "Blondie",
+    "youtube_link": "https://www.youtube.com/watch?v=_zBwRDEFMRY",
+    "clip_1": "clips/9_1.mp3",
+    "clip_2": "clips/9_2.mp3",
+    "clip_3": "clips/9_3.mp3"
+  }
+},
+{
+  "model": "app.challenge",
+  "pk": 10,
+  "fields": {
+    "song": "Smooth Operator",
+    "artist": "Sade",
+    "youtube_link": "https://www.youtube.com/watch?v=4TYv2PhG89A",
+    "clip_1": "clips/10_1.mp3",
+    "clip_2": "clips/10_2.mp3",
+    "clip_3": "clips/10_3.mp3"
+  }
+},
+{
+  "model": "app.challenge",
+  "pk": 11,
+  "fields": {
+    "song": "Just Like Heaven",
+    "artist": "The Cure",
+    "youtube_link": "https://www.youtube.com/watch?v=n3nPiBai66M",
+    "clip_1": "clips/11_1.mp3",
+    "clip_2": "clips/11_2.mp3",
+    "clip_3": "clips/11_3.mp3"
+  }
+},
+{
+  "model": "app.challenge",
+  "pk": 12,
+  "fields": {
+    "song": "BCKYRD",
+    "artist": "Hot Mulligan",
+    "youtube_link": "https://www.youtube.com/watch?v=_wY7Gjf0yXQ",
+    "clip_1": "clips/12_1.mp3",
+    "clip_2": "clips/12_2.mp3",
+    "clip_3": "clips/12_3.mp3"
+  }
+},
+{
+  "model": "app.challenge",
+  "pk": 13,
+  "fields": {
+    "song": "Dance, Dance",
+    "artist": "Fall Out Boy",
+    "youtube_link": "https://www.youtube.com/watch?v=P43XYXqJJlU",
+    "clip_1": "clips/13_1.mp3",
+    "clip_2": "clips/13_2.mp3",
+    "clip_3": "clips/13_3.mp3"
+  }
+},
+{
+  "model": "app.challenge",
+  "pk": 14,
+  "fields": {
+    "song": "Brown Sugar",
+    "artist": "D'Angelo",
+    "youtube_link": "https://www.youtube.com/watch?v=Uon7iKGqqaA",
+    "clip_1": "clips/14_1.mp3",
+    "clip_2": "clips/14_2.mp3",
+    "clip_3": "clips/14_3.mp3"
+  }
+}
+]
